@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX with Bea</title>
+<meta name="description" content="Short, practical UX portfolio lessons for people switching careers into UX, plus the UX Portfolio Fix Checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one dark page, mint for actions, cream cards for anything you read closely or copy.
+   Mobile first: single column, grids open up from 760px. */
+:root{
+  --ink:#141A1C;
+  --surface:#232D30;
+  --paper:#F3F1EC;
+  --card:#FCFBF8;
+  --mint:#5CD6A0;
+  --teal:#0E6B5C;
+  --soft:#D8EDE6;
+  --muted:#545C60;
+  --muted-lt:#A9B4B3;
+  --red:#FF6B4A; /* only for before / wrong examples */
+  --head:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:56px 0}
+.sec h2{font-size:clamp(1.9rem,5.5vw,2.8rem)}
+.lead{color:var(--muted-lt);font-size:1.1rem;max-width:60ch;margin-top:14px}
+.eyebrow{font:600 .85rem var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-bottom:16px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(20,26,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--surface)}
+.hdr .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.2rem var(--head)}
+.brand svg{width:34px;height:34px;flex:none}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;order:3;width:100%}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;padding:9px 13px;border-radius:999px;font:500 .95rem var(--head);color:var(--muted-lt)}
+.nav a:hover{color:var(--paper)}
+.nav a[aria-current="page"]{background:var(--surface);color:var(--mint)}
+.btn.hdr-cta{display:none}
+@media(min-width:820px){
+  .nav{order:0;width:auto;margin-left:auto}
+  .btn.hdr-cta{display:inline-flex}
+  .hdr .wrap{flex-wrap:nowrap}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font:600 1rem var(--head);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .15s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-mint{background:var(--mint);color:var(--ink)}
+.btn-mint:hover{background:#7fe3b8}
+.btn-line{border-color:var(--muted-lt);color:var(--paper);background:transparent}
+.btn-line:hover{border-color:var(--paper)}
+.btn-ink{background:var(--ink);color:var(--mint)}
+.btn-ink:hover{background:var(--surface)}
+.btn-sm{min-height:42px;padding:8px 18px;font-size:.95rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* hero */
+.hero{padding:44px 0 56px}
+.hero-grid{display:grid;gap:40px}
+.hero h1{font-size:clamp(2.4rem,8.5vw,4.4rem)}
+.hero .lead{font-size:1.2rem}
+@media(min-width:920px){.hero{padding:80px 0 88px}.hero-grid{grid-template-columns:1.15fr .85fr;align-items:center;gap:64px}}
+
+/* cream cards */
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:0}
+.card h3{font-size:1.3rem;margin-top:12px}
+.tag{align-self:flex-start;display:inline-block;background:var(--soft);color:var(--teal);font:600 .78rem var(--head);padding:4px 11px;border-radius:999px;letter-spacing:.02em}
+.steps{list-style:none;counter-reset:s;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:.98rem;line-height:1.5}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--mint);font:600 .85rem var(--head)}
+.card .short{margin-top:auto;padding-top:18px}
+
+/* before -> after */
+.ba{margin-top:18px;padding-top:16px;border-top:1px solid #E7E3D9;display:grid;gap:6px}
+.ba-row{border-radius:12px;padding:12px 14px;font-size:.95rem;line-height:1.45;white-space:pre-line}
+.ba-row b{display:inline-block;font:600 .72rem var(--head);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.ba-before{background:var(--paper);border-left:4px solid var(--red);color:var(--muted)}
+.ba-before b{background:var(--red);color:var(--ink)}
+.ba-before span{display:block;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.ba-after{background:var(--soft);border-left:4px solid var(--teal);color:var(--ink)}
+.ba-after b{background:var(--teal);color:#fff}
+.ba-arrow{justify-self:center;width:22px;height:22px;color:var(--muted)}
+.made-up{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+/* grids */
+.grid{display:grid;gap:18px;margin-top:32px}
+@media(min-width:760px){.grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px) and (max-width:1059px){.grid.tips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1060px){.grid.tips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.panel{background:var(--surface);border-radius:20px;padding:24px}
+.panel h3{font-size:1.25rem;margin-bottom:8px}
+.panel p{color:var(--muted-lt);font-size:1rem}
+.panel.bar{border-top:4px solid var(--mint)}
+
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.more{font:600 1rem var(--head);color:var(--mint);text-decoration:none}
+.more:hover{text-decoration:underline}
+
+/* checklist band + cover */
+.band{background:var(--surface);border-radius:28px;padding:28px;display:grid;gap:32px}
+.band h2{font-size:clamp(1.8rem,5vw,2.6rem)}
+.price{margin-top:18px;font:600 1.05rem var(--head);color:var(--mint)}
+.cover{background:var(--card);color:var(--ink);border-radius:18px;padding:26px;max-width:340px;width:100%;justify-self:center;border-top:8px solid var(--mint);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.cover small{font:600 .75rem var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.cover .big{font:700 5rem/1 var(--head);margin:10px 0 0;color:var(--ink)}
+.cover .sub{font:600 1.3rem var(--head);margin-bottom:18px}
+.cover .line{display:flex;align-items:center;gap:10px;margin-top:10px}
+.cover .line i{width:18px;height:18px;border:2px solid var(--teal);border-radius:5px;flex:none}
+.cover .line em{display:block;height:8px;border-radius:4px;background:var(--soft);flex:1}
+.cover .line:nth-child(odd) em{max-width:75%}
+@media(min-width:860px){.band{grid-template-columns:1.2fr .8fr;align-items:center;padding:48px;gap:48px}}
+
+/* about strip */
+.about-strip{display:grid;gap:20px;max-width:70ch}
+.about-strip p{color:var(--muted-lt);font-size:1.1rem}
+.about-strip p strong{color:var(--paper);font-weight:600}
+
+/* social */
+.social a.panel{display:block;text-decoration:none;transition:background .15s}
+.social a.panel:hover{background:#2c383c}
+.social h3{display:flex;align-items:center;justify-content:space-between}
+.social .handle{font:500 .95rem var(--head);color:var(--mint);margin-bottom:8px}
+
+/* page heads */
+.page-head{padding:48px 0 8px}
+.page-head h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--surface);background:var(--surface);color:var(--paper);font:600 .95rem var(--head);cursor:pointer}
+.chip:hover{border-color:var(--muted-lt)}
+.chip[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.chip span{opacity:.7;margin-left:4px;font-weight:500}
+
+/* checklist page */
+.inside{list-style:none;counter-reset:i;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.inside li{counter-increment:i;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;background:var(--card);color:var(--ink);border-radius:14px;padding:14px 18px;font:600 1.05rem var(--head)}
+.inside li::before{content:counter(i);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font:600 .95rem var(--head)}
+@media(min-width:760px){.inside{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;gap:32px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr;gap:56px}}
+.plain-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.plain-list li{padding-left:28px;position:relative;color:var(--muted-lt)}
+.plain-list li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:4px;background:var(--mint)}
+.plain-list strong{color:var(--paper);font-weight:600}
+
+/* about page */
+.prose{max-width:66ch}
+.prose h2{font-size:clamp(1.5rem,4vw,2rem);margin:44px 0 12px}
+.prose p{color:var(--muted-lt);font-size:1.1rem;margin-top:14px}
+.prose p:first-of-type{margin-top:0}
+
+/* workshops */
+.wl{background:var(--card);color:var(--ink);border-radius:22px;padding:26px;display:grid;gap:18px;max-width:560px}
+.wl label,.wl legend{font:600 1rem var(--head)}
+.wl input[type=email]{width:100%;min-height:50px;padding:12px 16px;border-radius:12px;border:2px solid #CFCAC0;font:400 1rem var(--body);background:#fff;color:var(--ink);margin-top:8px}
+.wl input[type=email]:focus-visible{outline:3px solid var(--mint);border-color:var(--teal)}
+.wl fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}
+.wl .opt{display:flex;align-items:center;gap:12px;min-height:44px;font:400 1rem var(--body);cursor:pointer}
+.wl .opt input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.wl .fine{font-size:.88rem;color:var(--muted)}
+.msg{font-size:.95rem;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--ink)}
+.msg[hidden]{display:none}
+.planned{display:inline-block;font:600 .78rem var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--mint);margin-bottom:10px}
+
+/* footer */
+.ftr{border-top:1px solid var(--surface);margin-top:40px;padding:36px 0 48px;color:var(--muted-lt);font-size:.95rem}
+.ftr .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between}
+.ftr nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.ftr a{text-decoration:none}
+.ftr a:hover{color:var(--mint)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:14px 20px;border-radius:14px;font-size:.95rem;max-width:min(92vw,460px);box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:50}
+.toast[hidden]{display:none}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="UX with Bea, home">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5CD6A0"/><text x="18" y="24" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#141A1C">UX</text></svg>
+      UX with Bea
+    </a>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <a class="btn btn-mint btn-sm hdr-cta" data-gumroad href="#checklist">Get the checklist</a>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--paper);font-family:var(--head)">UX with Bea</strong><br>
+      For people switching careers into UX.
+    </div>
+    <nav id="ftr-nav" aria-label="Footer"></nav>
+    <div id="ftr-social"></div>
+    <div id="ftr-copy" style="flex-basis:100%"></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* =====================================================================
+   1. SETTINGS. Change these once.
+   ===================================================================== */
+const CONFIG = {
+  gumroadUrl: "",   // paste your Gumroad product link here, e.g. "https://yourname.gumroad.com/l/ux-portfolio-fix"
+  youtubeUrl: "https://www.youtube.com/@UXwithBea",
+  instagramUrl: "https://www.instagram.com/uxwithbea/",   // check this is your handle
+  waitlistAction: "" // paste the form address from your email tool (Kit, MailerLite, Buttondown, Formspree...). Must accept a field called "email".
+};
+
+/* =====================================================================
+   2. YOUR LESSONS. Add a new one every week.
+   ---------------------------------------------------------------------
+   To add a lesson: copy one block below, paste it at the TOP of the list
+   (newest first; the home page shows the first 3), then change the text.
+
+     id       short name, letters and hyphens only, must be unique
+     topic    "Portfolio", "Case studies" or "Career switch"
+              (a new topic name creates a new filter button by itself)
+     title    the lesson title
+     steps    3 or 4 short steps
+     before   (optional) the weak version, shown crossed out in red
+     after    (optional) the fixed version. Use \n for a new line.
+              Leave both empty ("") to hide the before/after box.
+     short    (optional) link to the matching Short or Reel. "" hides the button.
+   Examples in before/after are labelled "Made-up example · Alex" automatically.
+   ===================================================================== */
+const TOPICS = ["Portfolio", "Case studies", "Career switch"];
+
+const TIPS = [
+  {
+    id: "case-study-intro",
+    topic: "Case studies",
+    title: "Fix your case study intro in 3 lines",
+    steps: [
+      "Line 1: the project, your role and how long it took.",
+      "Line 2: the problem, and who had it.",
+      "Line 3: what you did and what changed."
+    ],
+    before: "This project is a redesign of a mobile app. I used the design thinking process to create a better user experience.",
+    after: "Solo UX designer, 6-week redesign of a library app.\nStudents couldn't renew a book without calling the desk.\nI rebuilt the renewal flow and tested it with students.",
+    short: ""
+  },
+  {
+    id: "homepage-intro",
+    topic: "Portfolio",
+    title: "Fix your homepage intro in 3 steps",
+    steps: [
+      "Say what you do and who for, in one sentence.",
+      "Add your edge: what your old career gives you.",
+      "Finish with one clear button to your work."
+    ],
+    before: "Hi, I'm Alex, a creative UX/UI designer who loves solving problems.",
+    after: "I'm Alex, a UX designer who used to manage building sites. I design booking tools that make sense on the first try.\nSee my work →",
+    short: ""
+  },
+  {
+    id: "project-card",
+    topic: "Portfolio",
+    title: "Fix your project card",
+    steps: [
+      "Name the problem, not the project type.",
+      "Add your role and the length of the project.",
+      "Use one clear image that shows the result.",
+      "Make the whole card easy to click."
+    ],
+    before: "Mobile app redesign",
+    after: "Library app: renewing a book without calling the desk\nSolo designer · 6 weeks",
+    short: ""
+  },
+  {
+    id: "about-page",
+    topic: "Career switch",
+    title: "Fix your About page: story, edge, next step",
+    steps: [
+      "Story: where you started and why you moved, in a short paragraph.",
+      "Edge: what your old career gives you that others don't have.",
+      "Next step: tell people how to reach you or see your work."
+    ],
+    before: "I have always been passionate about design.",
+    after: "I coordinated building sites for four years. I know how to read a plan and keep people on schedule. Now I design for the people who use the building.\nWant to talk? Email me.",
+    short: ""
+  },
+  {
+    id: "case-study-story",
+    topic: "Case studies",
+    title: "Your case study is a story: Problem, Discovery, The turn, Outcome",
+    steps: [
+      "Problem: who was stuck, and on what.",
+      "Discovery: what you found out when you looked closer.",
+      "The turn: the moment that changed your direction.",
+      "Outcome: what changed, even if it's small."
+    ],
+    before: "Empathise → Define → Ideate → Prototype → Test",
+    after: "The problem: students kept calling the desk to renew books.\nWhat I found: most renewals failed at one screen.\nThe turn: I moved renewal to the first screen.\nThe outcome: students finished renewals on their own.",
+    short: ""
+  },
+  {
+    id: "no-metrics",
+    topic: "Career switch",
+    title: "No metrics? Show results",
+    steps: [
+      "Say what changed in plain words: before, then after.",
+      "Use what you saw in testing or heard in feedback.",
+      "Show the new flow next to the old one.",
+      "Label what was a test and what was a real launch."
+    ],
+    before: "Improved engagement.",
+    after: "In testing, 4 of 5 students renewed a book without help. The old flow needed a phone call.\nThis was a student project, not a live launch.",
+    short: ""
+  }
+];
+
+/* =====================================================================
+   3. THE SITE. You shouldn't need to change anything below.
+   ===================================================================== */
+const ROUTES = [
+  { id: "lessons", label: "Lessons" },
+  { id: "checklist", label: "Checklist" },
+  { id: "about", label: "About" },
+  { id: "workshops", label: "Workshops" }
+];
+const SECTIONS = [
+  "Homepage",
+  "Project cards",
+  "Case study intro",
+  "Process",
+  "Visuals and results",
+  "About page",
+  "Honest labelling",
+  "Final check before you hit send"
+];
+const ICON_ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const ICON_DOWN = '<svg class="ba-arrow" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4v14M5 12l6 6 6-6"/></svg>';
+
+let activeTopic = "All";
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function beforeAfter(before, after) {
+  if (!before && !after) return "";
+  return `<div class="ba">
+    <div class="ba-row ba-before"><b>Before</b><span>${esc(before)}</span></div>
+    ${ICON_DOWN}
+    <div class="ba-row ba-after"><b>After</b>${esc(after)}</div>
+    <p class="made-up">Made-up example · Alex</p>
+  </div>`;
+}
+
+function tipCard(t) {
+  return `<article class="card" id="tip-${esc(t.id)}">
+    <span class="tag">${esc(t.topic)}</span>
+    <h3>${esc(t.title)}</h3>
+    <ol class="steps">${t.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    ${beforeAfter(t.before, t.after)}
+    ${t.short ? `<div class="short"><a class="btn btn-ink btn-sm" href="${esc(t.short)}" target="_blank" rel="noopener">Watch the Short ${ICON_ARROW}</a></div>` : ""}
+  </article>`;
+}
+
+function gumroadBtn(label, cls) {
+  const href = CONFIG.gumroadUrl ? esc(CONFIG.gumroadUrl) : "#checklist";
+  const ext = CONFIG.gumroadUrl ? ' target="_blank" rel="noopener"' : "";
+  return `<a class="btn ${cls}" data-gumroad href="${href}"${ext}>${label} ${ICON_ARROW}</a>`;
+}
+
+function socialLinks() {
+  return `<a class="more" href="${esc(CONFIG.youtubeUrl)}" target="_blank" rel="noopener">YouTube</a> &nbsp;·&nbsp; <a class="more" href="${esc(CONFIG.instagramUrl)}" target="_blank" rel="noopener">Instagram</a>`;
+}
+
+/* ---------- pages ---------- */
+function pageHome() {
+  return `
+  <section class="hero"><div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">For career changers moving into UX</p>
+      <h1>You're switching careers into UX. Let's make your portfolio show it.</h1>
+      <p class="lead">Short, practical lessons from someone who made the same switch. Fix one thing at a time, and make your old career count.</p>
+      <div class="btns">
+        ${gumroadBtn("Get the checklist", "btn-mint")}
+        <a class="btn btn-line" href="#lessons">Browse the lessons</a>
+      </div>
+    </div>
+    <div class="card" aria-label="Example of a project card fix">
+      <span class="tag">Fix your project card</span>
+      ${beforeAfter("Mobile app redesign", "Library app: renewing a book without calling the desk\nSolo designer · 6 weeks")}
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Is this for you?</h2>
+    <div class="grid cols-3">
+      <div class="panel bar"><h3>You're coming from another career.</h3><p>Architecture, teaching, hospitality, anything else. You're not starting from zero, and your portfolio can show that.</p></div>
+      <div class="panel bar"><h3>Your portfolio feels off, and you can't say why.</h3><p>It's usually a few small things. The lessons fix them one at a time.</p></div>
+      <div class="panel bar"><h3>Case studies are the hard part.</h3><p>What to write, in what order, and what to do when you have no metrics.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:8px"><div class="wrap">
+    <div class="sec-head">
+      <div><h2>Latest lessons</h2><p class="lead">Each one takes a few minutes. Pick one and fix it today.</p></div>
+      <a class="more" href="#lessons">See all lessons →</a>
+    </div>
+    <div class="grid tips">${TIPS.slice(0, 3).map(tipCard).join("")}</div>
+  </div></section>
+
+  <section class="sec" style="padding-top:8px"><div class="wrap">
+    <div class="band">
+      <div>
+        <p class="eyebrow">My first product</p>
+        <h2>The UX Portfolio Fix Checklist</h2>
+        <p class="lead">33 checks for career changers, in one PDF. Go through your portfolio section by section and fix what's weak before you hit send.</p>
+        <p class="price">Pay what you want from $1.99. $5 suggested.</p>
+        <div class="btns">
+          ${gumroadBtn("Get it on Gumroad", "btn-mint")}
+          <a class="btn btn-line" href="#checklist">See what's inside</a>
+        </div>
+      </div>
+      ${cover()}
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="about-strip">
+      <h2>Hi, I'm Bea.</h2>
+      <p>I started in <strong>architecture</strong> and switched to UX about five years ago. I did web design first, then an official UX/UI course.</p>
+      <p>My early work was very visual. Now I focus on the <strong>why</strong> behind each design decision, and I help you explain yours.</p>
+      <div><a class="more" href="#about">Read my story →</a></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:8px"><div class="wrap">
+    <div class="grid cols-2 social" style="margin-top:0">
+      <div class="panel">
+        <span class="planned">Coming soon</span>
+        <h3>Workshops</h3>
+        <p>I'm planning a live portfolio review workshop and a small cohort course. Join the waitlist and you'll hear first.</p>
+        <div class="btns" style="margin-top:20px"><a class="btn btn-mint btn-sm" href="#workshops">Join the waitlist</a></div>
+      </div>
+      <div class="panel">
+        <h3>Find me on YouTube and Instagram</h3>
+        <p>Short lessons, case study breakdowns and portfolio fixes. Follow along and go deeper here.</p>
+        <div class="btns" style="margin-top:20px">
+          <a class="btn btn-line btn-sm" href="${esc(CONFIG.youtubeUrl)}" target="_blank" rel="noopener">YouTube ${ICON_ARROW}</a>
+          <a class="btn btn-line btn-sm" href="${esc(CONFIG.instagramUrl)}" target="_blank" rel="noopener">Instagram ${ICON_ARROW}</a>
+        </div>
+      </div>
+    </div>
+  </div></section>`;
+}
+
+function cover() {
+  return `<div class="cover" role="img" aria-label="Checklist cover sketch: 33 checks for career changers">
+    <small>UX Portfolio Fix Checklist</small>
+    <p class="big">33</p>
+    <p class="sub">checks for career changers</p>
+    <div class="line"><i></i><em></em></div><div class="line"><i></i><em></em></div><div class="line"><i></i><em></em></div><div class="line"><i></i><em></em></div>
+  </div>`;
+}
+
+function allTopics() {
+  const extra = [...new Set(TIPS.map(t => t.topic))].filter(t => !TOPICS.includes(t));
+  return [...TOPICS.filter(t => TIPS.some(x => x.topic === t)), ...extra];
+}
+
+function pageLessons() {
+  const topics = allTopics();
+  if (activeTopic !== "All" && !topics.includes(activeTopic)) activeTopic = "All";
+  const list = activeTopic === "All" ? TIPS : TIPS.filter(t => t.topic === activeTopic);
+  const chip = (name, n) => `<button class="chip" type="button" data-topic="${esc(name)}" aria-pressed="${activeTopic === name}">${esc(name)}<span>${n}</span></button>`;
+  return `
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Lessons</p>
+    <h1>Short fixes you can do today.</h1>
+    <p class="lead">Each lesson is a few steps and a before and after. I add new ones as I post them on YouTube and Instagram.</p>
+    <div class="chips" role="group" aria-label="Filter by topic">
+      ${chip("All", TIPS.length)}${topics.map(t => chip(t, TIPS.filter(x => x.topic === t).length)).join("")}
+    </div>
+  </div></section>
+  <section class="sec" style="padding-top:8px"><div class="wrap">
+    <div class="grid tips" style="margin-top:16px">${list.map(tipCard).join("")}</div>
+    <div class="band" style="margin-top:56px">
+      <div>
+        <h2>Want every check in one place?</h2>
+        <p class="lead">The UX Portfolio Fix Checklist has 33 checks for career changers. Pay what you want from $1.99.</p>
+        <div class="btns">${gumroadBtn("Get it on Gumroad", "btn-mint")}<a class="btn btn-line" href="#checklist">See what's inside</a></div>
+      </div>
+      ${cover()}
+    </div>
+  </div></section>`;
+}
+
+function pageChecklist() {
+  return `
+  <section class="hero"><div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">PDF · 33 checks · for career changers</p>
+      <h1>The UX Portfolio Fix Checklist</h1>
+      <p class="lead">Go through your portfolio one section at a time. Fix what's weak, and send it with confidence.</p>
+      <p class="price">Pay what you want from $1.99. $5 suggested.</p>
+      <div class="btns">${gumroadBtn("Get it on Gumroad", "btn-mint")}</div>
+      <p class="lead" style="font-size:.95rem;margin-top:14px">You'll buy it on Gumroad and download the PDF there.</p>
+    </div>
+    ${cover()}
+  </div></section>
+
+  <section class="sec" style="padding-top:8px"><div class="wrap">
+    <h2>What's inside</h2>
+    <p class="lead">8 sections, 33 checks.</p>
+    <ol class="inside">${SECTIONS.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+  </div></section>
+
+  <section class="sec" style="padding-top:8px"><div class="wrap two">
+    <div>
+      <h2>Who it's for</h2>
+      <ul class="plain-list">
+        <li><strong>You're switching careers into UX</strong> and your portfolio is nearly ready.</li>
+        <li><strong>You have case studies</strong> but you're not sure they tell the story well.</li>
+        <li><strong>You want a clear list</strong> to work through, not another course.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How to use it</h2>
+      <ul class="plain-list">
+        <li><strong>Open your portfolio</strong> next to the checklist.</li>
+        <li><strong>Go section by section.</strong> Tick what passes, fix what doesn't.</li>
+        <li><strong>Finish with the final check</strong> before you send your portfolio to anyone.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:8px"><div class="wrap">
+    <div class="band" style="grid-template-columns:1fr">
+      <div>
+        <h2>Pay what you want</h2>
+        <p class="lead">Start at $1.99. I suggest $5. Pay more if it helps you, and pay the minimum if money is tight.</p>
+        <div class="btns">${gumroadBtn("Get it on Gumroad", "btn-mint")}<a class="btn btn-line" href="#lessons">Try a free lesson first</a></div>
+      </div>
+    </div>
+  </div></section>`;
+}
+
+function pageAbout() {
+  return `
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">About</p>
+    <h1>From architecture to UX.</h1>
+  </div></section>
+  <section class="sec" style="padding-top:24px"><div class="wrap">
+    <div class="prose">
+      <h2 style="margin-top:0">Where I started</h2>
+      <p>I started in architecture. Then I moved into web design, and later took an official UX/UI course to learn the craft properly. That was about five years ago.</p>
+
+      <h2>How my work changed</h2>
+      <p>In the beginning my work was very visual. I cared most about how things looked.</p>
+      <p>Over time I cared more about why. Why this layout, why this flow, why this word on the button. Now the why is what I focus on, and it's what hiring teams want to hear in your case studies.</p>
+
+      <h2>Your old career counts</h2>
+      <p>Architecture taught me to work from a brief, respect constraints and think about how people move through a space. Those skills came with me into UX.</p>
+      <p>Whatever you did before, yours came with you too. I'll help you put them on the page.</p>
+
+      <h2>What I make</h2>
+      <p>Short lessons on YouTube and Instagram, a checklist to fix your portfolio, and soon, workshops.</p>
+      <div class="btns">
+        <a class="btn btn-mint" href="#lessons">Browse the lessons</a>
+        ${gumroadBtn("Get the checklist", "btn-line")}
+      </div>
+      <p style="margin-top:28px">${socialLinks()}</p>
+    </div>
+  </div></section>`;
+}
+
+function pageWorkshops() {
+  return `
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Workshops</p>
+    <h1>Workshops are coming soon.</h1>
+    <p class="lead">I'm planning two things. Tell me which one you'd want, and join the waitlist to hear first. No dates or prices yet.</p>
+  </div></section>
+  <section class="sec" style="padding-top:8px"><div class="wrap">
+    <div class="grid cols-2" style="margin-top:16px">
+      <div class="panel bar"><span class="planned">Planned</span><h3>Live portfolio review workshop</h3><p>Bring your portfolio and get feedback on it, live, with other career changers.</p></div>
+      <div class="panel bar"><span class="planned">Planned</span><h3>Small cohort course</h3><p>A small group working through the whole portfolio together, step by step.</p></div>
+    </div>
+
+    <h2 style="margin-top:56px;margin-bottom:20px;font-size:clamp(1.6rem,4.5vw,2.2rem)">Join the waitlist</h2>
+    <form class="wl" id="waitlist" method="post" action="${esc(CONFIG.waitlistAction)}">
+      <div>
+        <label for="wl-email">Your email</label>
+        <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      </div>
+      <fieldset>
+        <legend>Which would you want most?</legend>
+        <label class="opt" for="wl-a"><input id="wl-a" type="radio" name="interest" value="Live portfolio review" checked> Live portfolio review workshop</label>
+        <label class="opt" for="wl-b"><input id="wl-b" type="radio" name="interest" value="Cohort course"> Small cohort course</label>
+        <label class="opt" for="wl-c"><input id="wl-c" type="radio" name="interest" value="Either"> Either is fine</label>
+      </fieldset>
+      <button class="btn btn-ink" type="submit">Join the waitlist</button>
+      <p class="fine">I'll only use your email to tell you about workshops.</p>
+      <p class="msg" id="wl-msg" role="status" hidden></p>
+    </form>
+  </div></section>`;
+}
+
+/* ---------- router ---------- */
+const PAGES = { home: pageHome, lessons: pageLessons, checklist: pageChecklist, about: pageAbout, workshops: pageWorkshops };
+const app = document.getElementById("app");
+
+function route(scroll) {
+  let id = location.hash.replace("#", "");
+  if (!PAGES[id]) id = "home";
+  app.innerHTML = PAGES[id]();
+  document.getElementById("nav").innerHTML = ROUTES.map(r => `<a href="#${r.id}"${r.id === id ? ' aria-current="page"' : ""}>${r.label}</a>`).join("");
+  if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+document.getElementById("ftr-nav").innerHTML = ROUTES.map(r => `<a href="#${r.id}">${r.label}</a>`).join("");
+document.getElementById("ftr-social").innerHTML = socialLinks();
+document.getElementById("ftr-copy").textContent = "© " + new Date().getFullYear() + " UX with Bea";
+
+function toast(text) {
+  const el = document.getElementById("toast");
+  el.textContent = text; el.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 5000);
+}
+
+document.addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (chip) { activeTopic = chip.dataset.topic; route(false); return; }
+  const g = e.target.closest("[data-gumroad]");
+  if (g && !CONFIG.gumroadUrl) { e.preventDefault(); toast("Setup step: paste your Gumroad link into CONFIG.gumroadUrl at the top of the script."); }
+});
+
+document.addEventListener("submit", e => {
+  if (e.target.id !== "waitlist") return;
+  if (!CONFIG.waitlistAction) {
+    e.preventDefault();
+    const m = document.getElementById("wl-msg");
+    m.textContent = "This form isn't connected to an email tool yet, so nothing was sent. Paste your form address into CONFIG.waitlistAction.";
+    m.hidden = false;
+  }
+});
+
+window.addEventListener("hashchange", () => route(true));
+route(false);
+</script>
+</body>
+</html>
